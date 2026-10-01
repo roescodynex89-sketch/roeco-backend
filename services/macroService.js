@@ -1,6 +1,6 @@
 const pool = require("../db");
 
-// ১. Condition logic
+// 1. Condition logic
 function getCondition(indicator, value, change12m = null) {
   if (value === null || value === undefined) return "unknown";
 
@@ -38,7 +38,7 @@ function getCondition(indicator, value, change12m = null) {
   }
 }
 
-// ২. Paddy & Rice Market Signal Logic
+// 2. Paddy & Rice Market Signal Logic
 function calculateMarketSignal(snapshot) {
   const conditions = snapshot.map((s) => s.condition);
   const badCount = conditions.filter((c) => c === "bad").length;
@@ -46,16 +46,19 @@ function calculateMarketSignal(snapshot) {
 
   let signal = "MODERATE PRESSURE";
   let color = "YELLOW";
-  let description = "Current macro conditions indicate moderate upward pressure on rice prices.";
+  let description =
+    "Current macro conditions indicate moderate upward pressure on rice prices.";
 
   if (badCount >= 3) {
     signal = "HIGH PRESSURE";
     color = "RED";
-    description = "Adverse macroeconomic factors are creating strong upward pressure on paddy and rice prices.";
+    description =
+      "Adverse macroeconomic factors are creating strong upward pressure on paddy and rice prices.";
   } else if (badCount <= 1 && mediumCount <= 2) {
     signal = "LOW PRESSURE";
     color = "GREEN";
-    description = "Stable macroeconomic conditions are helping keep paddy and rice prices balanced.";
+    description =
+      "Stable macroeconomic conditions are helping keep paddy and rice prices balanced.";
   }
 
   const mainFactors = snapshot.map((item) => ({
@@ -66,7 +69,7 @@ function calculateMarketSignal(snapshot) {
   return { signal, color, description, mainFactors };
 }
 
-// ৩. Main Snapshot Fetcher Function
+// 3. Main Snapshot Fetcher Function
 async function getMacroSnapshot() {
   try {
     // ১. টেস্ট ক্যোয়ারি (সব কিছু ঠিক আছে কিনা দেখতে)
@@ -105,7 +108,8 @@ async function getMacroSnapshot() {
     const currentUsd = latestRows.find((r) => r.indicator === "usd_bdt");
     let usdChange12m = null;
     if (currentUsd && usd12mRows.length > 0) {
-      usdChange12m = parseFloat(currentUsd.value) - parseFloat(usd12mRows[0].value);
+      usdChange12m =
+        parseFloat(currentUsd.value) - parseFloat(usd12mRows[0].value);
     }
 
     const labelMap = {
@@ -130,7 +134,7 @@ async function getMacroSnapshot() {
         const cond = getCondition(
           r.indicator,
           val,
-          r.indicator === "usd_bdt" ? usdChange12m : null
+          r.indicator === "usd_bdt" ? usdChange12m : null,
         );
 
         snapshotData.push({
@@ -155,19 +159,11 @@ async function getMacroSnapshot() {
       snapshot: snapshotData,
       marketSignal,
     };
-
   } catch (err) {
     console.error("❌ SQL Exec Error:", err.message);
     throw err;
   }
 }
-
-
-
-
-
-
-
 
 // 4. Fetch Last 3 Years Historical Data for Charts
 async function getMacroHistory() {
@@ -208,31 +204,7 @@ async function getMacroHistory() {
   }
 }
 
-// Module Exports-e new function add korun
 module.exports = {
   getMacroSnapshot,
   getMacroHistory,
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

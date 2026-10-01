@@ -13,7 +13,6 @@ app.use(cors());
 app.use(express.json());
 
 app.get("/api/macro/snapshot", async (req, res) => {
-  console.log("🚀 API Endpoint called!"); // হিট হচ্ছে কিনা চেক করতে
   try {
     const data = await getMacroSnapshot();
     res.json(data);
@@ -35,7 +34,7 @@ app.get("/api/macro/history", async (req, res) => {
   }
 });
 
-// ১. নির্দিষ্ট indicator অনুযায়ী ডাটা পাওয়ার API (Recharts-এর জন্য)
+// 1. নির্দিষ্ট indicator অনুযায়ী ডাটা পাওয়ার API (Recharts-এর জন্য)
 app.get("/api/macro/:indicator", async (req, res) => {
   try {
     const { indicator } = req.params;
@@ -55,7 +54,7 @@ app.get("/api/macro/:indicator", async (req, res) => {
   }
 });
 
-// ২. সকল available indicators-এর লিস্ট দেখার API
+// 2. সকল available indicators-এর লিস্ট দেখার API
 app.get("/api/indicators", async (req, res) => {
   try {
     const query = 'SELECT DISTINCT indicator FROM "MacroData"';
