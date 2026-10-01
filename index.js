@@ -1,4 +1,7 @@
 const express = require("express");
+const router = express.Router();
+const path = require("path");
+const fs = require("fs");
 const cors = require("cors");
 const pool = require("./db");
 require("dotenv").config();
@@ -11,6 +14,7 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
+app.use("/api", router);
 
 app.get("/api/macro/snapshot", async (req, res) => {
   try {
@@ -24,7 +28,7 @@ app.get("/api/macro/snapshot", async (req, res) => {
 
 // Historical Data Endpoint (3 Years)
 app.get("/api/macro/history", async (req, res) => {
-  console.log("👉 Request Received on /api/macro/history");
+
   try {
     const data = await getMacroHistory();
     res.json(data);
@@ -34,7 +38,25 @@ app.get("/api/macro/history", async (req, res) => {
   }
 });
 
-// 1. নির্দিষ্ট indicator অনুযায়ী ডাটা পাওয়ার API (Recharts-এর জন্য)
+// supply-demand
+
+router.get("/supply-demand", (req, res) => {
+  try {
+    const filePath = path.join(
+      __dirname,
+      "../roeco-backend/data/supply-demand.json",
+    );
+    const rawData = fs.readFileSync(filePath, "utf8");
+    const supplyDemandData = JSON.parse(rawData);
+
+    res.status(200).json(supplyDemandData);
+  } catch (error) {
+    console.error("Error reading supplyDemand JSON:", error);
+    res.status(500).json({ error: "Failed to fetch supply demand data" });
+  }
+});
+
+// 1. API to fetch data based on specific indicators (for Recharts)
 app.get("/api/macro/:indicator", async (req, res) => {
   try {
     const { indicator } = req.params;
@@ -54,7 +76,7 @@ app.get("/api/macro/:indicator", async (req, res) => {
   }
 });
 
-// 2. সকল available indicators-এর লিস্ট দেখার API
+// 2. all available indicators-list API
 app.get("/api/indicators", async (req, res) => {
   try {
     const query = 'SELECT DISTINCT indicator FROM "MacroData"';

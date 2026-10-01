@@ -1,0 +1,86 @@
+[
+  {
+    "fiscalYear": "2020-21",
+    "seasonalProductionMT": {
+      "aus": 3284000,
+      "aman": 14437000,
+      "boro": 19885000
+    },
+    "totalAnnualProductionMT": 37607000,
+    "cultivatedAreaHectare": 11700686,
+    "yieldPerHectareMT": 3.21,
+    "estimatedAnnualDemandMT": null,
+    "surplusDeficitMT": null,
+    "seasonalSupplyIndex": null
+  },
+  {
+    "fiscalYear": "2021-22",
+    "seasonalProductionMT": {
+      "aus": 3000000,
+      "aman": 14958000,
+      "boro": 20185000
+    },
+    "totalAnnualProductionMT": 38143000,
+    "cultivatedAreaHectare": 11692188,
+    "yieldPerHectareMT": 3.26,
+    "estimatedAnnualDemandMT": null,
+    "surplusDeficitMT": null,
+    "seasonalSupplyIndex": null
+  },
+  {
+    "fiscalYear": "2022-23",
+    "seasonalProductionMT": {
+      "aus": 2901000,
+      "aman": 15426000,
+      "boro": 20767000
+    },
+    "totalAnnualProductionMT": 39094000,
+    "cultivatedAreaHectare": 11636746,
+    "yieldPerHectareMT": 3.36,
+    "estimatedAnnualDemandMT": null,
+    "surplusDeficitMT": null,
+    "seasonalSupplyIndex": null
+  },
+  {
+    "fiscalYear": "2023-24",
+    "seasonalProductionMT": {
+      "aus": 2973000,
+      "aman": 16656000,
+      "boro": 21068000
+    },
+    "totalAnnualProductionMT": 40697000,
+    "cultivatedAreaHectare": 11663050,
+    "yieldPerHectareMT": 3.49,
+    "estimatedAnnualDemandMT": null,
+    "surplusDeficitMT": null,
+    "seasonalSupplyIndex": null
+  },
+  {
+    "fiscalYear": "2024-25",
+    "seasonalProductionMT": {
+      "aus": 2793000,
+      "aman": 16514000,
+      "boro": 21322000
+    },
+    "totalAnnualProductionMT": 40629000,
+    "cultivatedAreaHectare": 11459493,
+    "yieldPerHectareMT": 3.55,
+    "estimatedAnnualDemandMT": 38200000,
+    "surplusDeficitMT": 2293000,
+    "seasonalSupplyIndex": 4
+  },
+  {
+    "fiscalYear": "2025-26",
+    "seasonalProductionMT": {
+      "aus": 2709000,
+      "aman": 17300000,
+      "boro": 21500000
+    },
+    "totalAnnualProductionMT": 41509000,
+    "cultivatedAreaHectare": 11520000,
+    "yieldPerHectareMT": 3.6,
+    "estimatedAnnualDemandMT": 38700000,
+    "surplusDeficitMT": 2809000,
+    "seasonalSupplyIndex": 5
+  }
+]
