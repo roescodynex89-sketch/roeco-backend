@@ -15,11 +15,10 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
-// sd
+// supply-demand api
 app.use("/api", router);
 // news....................
 app.use("/api/news", newRoutes);
-
 
 app.get("/api/macro/snapshot", async (req, res) => {
   try {
