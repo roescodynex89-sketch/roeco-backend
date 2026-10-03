@@ -4,6 +4,7 @@ const path = require("path");
 const fs = require("fs");
 const cors = require("cors");
 const pool = require("./db");
+const newRoutes = require("./routes/news");
 require("dotenv").config();
 const {
   getMacroSnapshot,
@@ -14,7 +15,11 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
+// sd
 app.use("/api", router);
+// news....................
+app.use("/api/news", newRoutes);
+
 
 app.get("/api/macro/snapshot", async (req, res) => {
   try {
@@ -28,7 +33,6 @@ app.get("/api/macro/snapshot", async (req, res) => {
 
 // Historical Data Endpoint (3 Years)
 app.get("/api/macro/history", async (req, res) => {
-
   try {
     const data = await getMacroHistory();
     res.json(data);
