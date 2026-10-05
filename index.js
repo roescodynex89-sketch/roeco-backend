@@ -5,6 +5,11 @@ const fs = require("fs");
 const cors = require("cors");
 const pool = require("./db");
 const newRoutes = require("./routes/news");
+
+const intelRoutes = require("./routes/intel");
+
+const weatherRoutes = require("./routes/weather");
+
 require("dotenv").config();
 const {
   getMacroSnapshot,
@@ -15,6 +20,14 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
+
+// intel
+
+app.use("/api/intel", intelRoutes);
+
+// wether
+app.use("/api/weather", weatherRoutes);
+
 // supply-demand api
 app.use("/api", router);
 // news....................
