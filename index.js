@@ -10,6 +10,8 @@ const intelRoutes = require("./routes/intel");
 
 const weatherRoutes = require("./routes/weather");
 
+const pricesRoutes=require("./routes/prices")
+
 require("dotenv").config();
 const {
   getMacroSnapshot,
@@ -32,6 +34,9 @@ app.use("/api/weather", weatherRoutes);
 app.use("/api", router);
 // news....................
 app.use("/api/news", newRoutes);
+
+// pricing
+app.use("/api/prices",pricesRoutes)
 
 app.get("/api/macro/snapshot", async (req, res) => {
   try {
