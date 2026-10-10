@@ -8,13 +8,9 @@ const {
 
 const router = express.Router();
 
-const MARKET_IDS = new Set(
-  MARKETS.map((m) => m.id)
-);
+const MARKET_IDS = new Set(MARKETS.map((m) => m.id));
 
-const VARIETY_MAP = new Map(
-  VARIETIES.map((v) => [v.id, v.category])
-);
+const VARIETY_MAP = new Map(VARIETIES.map((v) => [v.id, v.category]));
 
 const MIN_PRICE = 100;
 const MAX_PRICE = 20000;
@@ -26,13 +22,10 @@ function isDate(s) {
 
   const d = new Date(`${s}T00:00:00Z`);
 
-  return (
-    !Number.isNaN(d.getTime()) &&
-    d.toISOString().slice(0, 10) === s
-  );
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
 }
 
-// Price format:
+// Price format:all 
 // 1330
 // 1330-1499
 function isValidPrice(value) {
@@ -42,11 +35,7 @@ function isValidPrice(value) {
   if (/^\d+(\.\d+)?$/.test(price)) {
     const n = Number(price);
 
-    return (
-      Number.isFinite(n) &&
-      n >= MIN_PRICE &&
-      n <= MAX_PRICE
-    );
+    return Number.isFinite(n) && n >= MIN_PRICE && n <= MAX_PRICE;
   }
 
   // Price range
@@ -81,11 +70,11 @@ router.get("/config", (req, res) => {
 // ----------------------------------------------------
 router.get("/", async (req, res) => {
   try {
-    const wanted = isDate(req.query.date)
-      ? req.query.date
-      : null;
+    const wanted = isDate(req.query.date) ? req.query.date : null;
 
-    const { rows: [d] } = await pool.query(
+    const {
+      rows: [d],
+    } = await pool.query(
       `
       SELECT
         COALESCE(
@@ -93,7 +82,7 @@ router.get("/", async (req, res) => {
           (now() AT TIME ZONE 'Asia/Dhaka')::date
         )::text AS day
       `,
-      [wanted]
+      [wanted],
     );
 
     const { rows } = await pool.query(
@@ -132,7 +121,7 @@ router.get("/", async (req, res) => {
         ORDER BY market, variety, date DESC
       ) x
       `,
-      [d.day]
+      [d.day],
     );
 
     res.json({
@@ -168,10 +157,7 @@ router.put("/", async (req, res) => {
   const clean = [];
 
   for (const e of entries) {
-    if (
-      !MARKET_IDS.has(e?.market) ||
-      !VARIETY_MAP.has(e?.variety)
-    ) {
+    if (!MARKET_IDS.has(e?.market) || !VARIETY_MAP.has(e?.variety)) {
       return res.status(400).json({
         error: "Unknown market or variety",
       });
@@ -224,7 +210,7 @@ router.put("/", async (req, res) => {
           (now() AT TIME ZONE 'Asia/Dhaka')::date
         ) AS ok
       `,
-      [date]
+      [date],
     );
 
     if (!rows[0].ok) {
@@ -244,7 +230,7 @@ router.put("/", async (req, res) => {
             AND market = $2
             AND variety = $3
           `,
-          [date, c.market, c.variety]
+          [date, c.market, c.variety],
         );
       } else {
         await client.query(
@@ -269,15 +255,7 @@ router.put("/", async (req, res) => {
             is_carried = EXCLUDED.is_carried,
             updated_at = now()
           `,
-          [
-            date,
-            c.market,
-            c.variety,
-            c.category,
-            c.price,
-            UNIT.id,
-            c.carried,
-          ]
+          [date, c.market, c.variety, c.category, c.price, UNIT.id, c.carried],
         );
       }
     }
@@ -285,21 +263,14 @@ router.put("/", async (req, res) => {
     await client.query("COMMIT");
 
     res.json({
-      saved: clean.filter(
-        (c) => c.price !== null
-      ).length,
+      saved: clean.filter((c) => c.price !== null).length,
 
-      cleared: clean.filter(
-        (c) => c.price === null
-      ).length,
+      cleared: clean.filter((c) => c.price === null).length,
     });
   } catch (err) {
     await client.query("ROLLBACK").catch(() => {});
 
-    console.error(
-      "PUT /prices failed:",
-      err
-    );
+    console.error("PUT /prices failed:", err);
 
     res.status(500).json({
       error: "Failed to save prices",
