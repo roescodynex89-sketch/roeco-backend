@@ -10,7 +10,7 @@ const intelRoutes = require("./routes/intel");
 
 const weatherRoutes = require("./routes/weather");
 
-const pricesRoutes=require("./routes/prices")
+const pricesRoutes = require("./routes/prices");
 
 require("dotenv").config();
 const {
@@ -18,9 +18,16 @@ const {
   getMacroHistory,
 } = require("./services/macroService");
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT ;
 
-app.use(cors());
+const allowedOrigins = [process.env.FRONTEND_URL].filter(Boolean);
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+  }),
+);
+
 app.use(express.json());
 
 // intel
@@ -36,7 +43,7 @@ app.use("/api", router);
 app.use("/api/news", newRoutes);
 
 // pricing
-app.use("/api/prices",pricesRoutes)
+app.use("/api/prices", pricesRoutes);
 
 app.get("/api/macro/snapshot", async (req, res) => {
   try {
