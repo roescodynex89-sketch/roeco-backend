@@ -20,11 +20,9 @@ const {
 const app = express();
 const PORT = process.env.PORT ;
 
-const allowedOrigins = [process.env.FRONTEND_URL].filter(Boolean);
-
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: "https://roeco-frontend.vercel.app",
   }),
 );
 
