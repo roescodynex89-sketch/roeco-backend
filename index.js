@@ -18,7 +18,7 @@ const {
   getMacroHistory,
 } = require("./services/macroService");
 const app = express();
-const PORT = process.env.PORT ;
+const PORT = process.env.PORT;
 
 app.use(
   cors({
@@ -68,13 +68,7 @@ app.get("/api/macro/history", async (req, res) => {
 
 router.get("/supply-demand", (req, res) => {
   try {
-    const filePath = path.join(
-      __dirname,
-      "../roeco-backend/data/supply-demand.json",
-    );
-    const rawData = fs.readFileSync(filePath, "utf8");
-    const supplyDemandData = JSON.parse(rawData);
-
+    const supplyDemandData = require("./data/supply-demand.json");
     res.status(200).json(supplyDemandData);
   } catch (error) {
     console.error("Error reading supplyDemand JSON:", error);
